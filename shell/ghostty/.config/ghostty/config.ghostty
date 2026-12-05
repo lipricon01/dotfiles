@@ -38,7 +38,3 @@ confirm-close-surface = false
 mouse-scroll-multiplier = 0.5
 background-opacity = 0.75
 background-blur = true
-window-padding-x = 10
-window-padding-y = 8
-window-padding-x = 22
-window-padding-y = 6
