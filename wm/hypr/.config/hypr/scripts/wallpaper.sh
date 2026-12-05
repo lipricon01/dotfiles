@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-WALL_DIR="$HOME/Pictures"
+WALL_DIR="$HOME/Pictures/Wallpapers"
 CACHE="$HOME/.cache/hypr-wallpaper"
 DEFAULT_WALL="$WALL_DIR/wallpaper.jpg"
 
