@@ -1,9 +1,11 @@
-format = """
-  $all\
-  $character"""
-
+format = "  $all"
 add_newline = true
 
 [directory]
 truncation_length = 0
 truncate_to_repo = false
+
+[character]
+success_symbol = "  [❯](bold green)"
+error_symbol = "  [❯](bold red)"
+vimcmd_symbol = "  [❮](bold green)"
