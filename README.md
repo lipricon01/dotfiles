@@ -1,4 +1,4 @@
-# Arch Linux Dotfiles (Hyprland + Niri/Pond + GNU Stow)
+# con's dotfiles 0.0.1
 
 Modular dotfiles organized by category and managed with **GNU Stow**, supporting both **Hyprland** (`archbtw` / `cons`) and **Niri + vendored Pond Shell**.
 
