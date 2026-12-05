@@ -1,0 +1,152 @@
+binds {
+
+    // ────────────── Keybindings ──────────────
+    // https://github.com/YaLTeR/niri/wiki/Configuration:-Key-Bindings
+
+    Mod+Shift+ESCAPE                     { show-hotkey-overlay; }
+    Mod+Slash                           repeat=false hotkey-overlay-title="Open Keybinds" { spawn "qs" "-c" "pond-shell" "ipc" "call" "settings" "open" "keybinds"; }
+
+    // ─── Applications ───
+    Mod+Return                          hotkey-overlay-title="Open Terminal: Ghostty" { spawn "ghostty"; }
+    Mod+Shift+Return                    hotkey-overlay-title="Floating Terminal: Ghostty" { spawn "ghostty" "--class=com.ghostty.float"; }
+    Mod+E                               hotkey-overlay-title="File Manager: Nautilus" { spawn "nautilus"; }
+    Mod+B                               hotkey-overlay-title="Browser: Helium" { spawn "helium-browser"; }
+    Print                               hotkey-overlay-title="Screenshot Region (Satty)" { spawn "sh" "-c" "g=$(slurp); [ -n \"$g\" ] && grim -g \"$g\" - | satty --filename - --copy-command wl-copy --early-exit"; }
+    Shift+Print                         hotkey-overlay-title="Screenshot Full (Satty)" { spawn "sh" "-c" "grim - | satty --filename - --copy-command wl-copy --early-exit"; }
+    Mod+Ctrl+Shift+bracketleft          hotkey-overlay-title="Screen Record (no audio)" { spawn "sh" "-c" "~/.config/hypr/scripts/screenrecord.sh"; }
+    Mod+Ctrl+Shift+bracketright         hotkey-overlay-title="Screen Record (desktop audio)" { spawn "sh" "-c" "~/.config/hypr/scripts/screenrecord.sh audio"; }
+    Mod+Ctrl+Shift+semicolon            hotkey-overlay-title="Save 3m Replay (desktop audio)" { spawn "sh" "-c" "~/.config/hypr/scripts/replay.sh"; }
+    Mod+Ctrl+Shift+apostrophe           hotkey-overlay-title="Save 3m Replay (audio + mic)" { spawn "sh" "-c" "~/.config/hypr/scripts/replay.sh mic"; }
+    Mod+semicolon                       hotkey-overlay-title="Keyboard Mouse (smart detect)" { spawn "sh" "-c" "pkill -x wl-kbptr || ~/.local/bin/wl-kbptr -o modes=floating,click -o mode_floating.source=detect || wl-kbptr -o modes=floating,click -o mode_floating.source=detect"; }
+    Mod+Shift+semicolon                 hotkey-overlay-title="Keyboard Mouse (grid)" { spawn "sh" "-c" "pkill -x wl-kbptr || ~/.local/bin/wl-kbptr || wl-kbptr"; }
+
+    // Shell defaults: uncomment and edit to override with personal settings.
+    // Mod+Space                           repeat=false hotkey-overlay-title="Open Launcher" { spawn "/usr/bin/vicinae" "toggle"; }
+    // Mod+V                               repeat=false hotkey-overlay-title="Open Clipboard History" { spawn "/usr/bin/vicinae" "vicinae://launch/clipboard/history?toggle=true"; }
+    // Mod+K                               hotkey-overlay-title="Switch Keyboard Language" { switch-layout "next"; }
+    // Mod+L                               hotkey-overlay-title="Lock Screen" { spawn-sh "/usr/bin/qs -p /usr/share/pond-interface/lockscreen ipc call lockscreen lock || /usr/bin/qs -d -p /usr/share/pond-interface/lockscreen"; }
+    Mod+Ctrl+L                          hotkey-overlay-title="Lock Screen" { spawn-sh "/usr/bin/qs -p /usr/share/pond-interface/lockscreen ipc call lockscreen lock || /usr/bin/qs -d -p /usr/share/pond-interface/lockscreen"; }
+
+    // ─── Shell ───
+    // Optional: uncomment to enable.
+    // Settings pages: appearance, display, system, mouse, keyboard, timezone, information, manual
+    // Mod+B                               repeat=false hotkey-overlay-title="Toggle Sidebar" { spawn "qs" "-c" "pond-shell" "ipc" "call" "sidebar" "toggle"; }
+    // Mod+Comma                           repeat=false hotkey-overlay-title="Toggle Settings" { spawn "qs" "-c" "pond-shell" "ipc" "call" "settings" "toggle"; }
+    // Mod+Shift+Comma                     repeat=false hotkey-overlay-title="Open Display Settings" { spawn "qs" "-c" "pond-shell" "ipc" "call" "settings" "open" "display"; }
+
+    // ─── Media Controls ───
+    // XF86AudioRaiseVolume                allow-when-locked=true { spawn "qs" "-c" "pond-shell" "ipc" "call" "volume" "increase"; }
+    // XF86AudioLowerVolume                allow-when-locked=true { spawn "qs" "-c" "pond-shell" "ipc" "call" "volume" "decrease"; }
+    // XF86AudioMute                       allow-when-locked=true repeat=false { spawn "qs" "-c" "pond-shell" "ipc" "call" "volume" "muteOutput"; }
+    // XF86AudioMicMute                    allow-when-locked=true repeat=false { spawn "qs" "-c" "pond-shell" "ipc" "call" "volume" "muteInput"; }
+    // XF86AudioNext                       allow-when-locked=true repeat=false { spawn "qs" "-c" "pond-shell" "ipc" "call" "media" "next"; }
+    // XF86AudioPrev                       allow-when-locked=true repeat=false { spawn "qs" "-c" "pond-shell" "ipc" "call" "media" "previous"; }
+    // XF86AudioPlay                       allow-when-locked=true repeat=false { spawn "qs" "-c" "pond-shell" "ipc" "call" "media" "playPause"; }
+    // XF86AudioPause                      allow-when-locked=true repeat=false { spawn "qs" "-c" "pond-shell" "ipc" "call" "media" "playPause"; }
+
+    // ─── Brightness Controls ───
+    // XF86MonBrightnessUp                 allow-when-locked=true { spawn "qs" "-c" "pond-shell" "ipc" "call" "brightness" "increase"; }
+    // XF86MonBrightnessDown               allow-when-locked=true { spawn "qs" "-c" "pond-shell" "ipc" "call" "brightness" "decrease"; }
+
+    // ─── Window Movement and Focus ───
+    Mod+Q                               { close-window; }
+
+    Mod+Left                            { focus-column-left; }
+    Mod+Right                           { focus-column-right; }
+    Mod+Up                              { focus-window-or-workspace-up; }
+    Mod+Down                            { focus-window-or-workspace-down; }
+
+    Mod+H                               { focus-column-left; }
+    Mod+L                               { focus-column-right; }
+    Mod+K                               { focus-window-or-workspace-up; }
+    Mod+J                               { focus-window-or-workspace-down; }
+
+    Mod+Shift+Left                      { move-column-left; }
+    Mod+Shift+Right                     { move-column-right; }
+    Mod+Shift+Up                        { move-window-up-or-to-workspace-up; }
+    Mod+Shift+Down                      { move-window-down-or-to-workspace-down; }
+
+    Mod+Shift+H                         { move-column-left; }
+    Mod+Shift+L                         { move-column-right; }
+    Mod+Shift+K                         { move-window-up-or-to-workspace-up; }
+    Mod+Shift+J                         { move-window-down-or-to-workspace-down; }
+
+    Mod+Home                            { focus-column-first; }
+    Mod+End                             { focus-column-last; }
+    Mod+Shift+Home                      { move-column-to-first; }
+    Mod+Shift+End                       { move-column-to-last; }
+
+    Mod+CTRL+Left                       { focus-monitor-left; }
+    Mod+CTRL+Right                      { focus-monitor-right; }
+    Mod+CTRL+Up                         { focus-monitor-up; }
+    Mod+CTRL+Down                       { focus-monitor-down; }
+
+    Mod+Shift+CTRL+Left                 { move-column-to-monitor-left; }
+    Mod+Shift+CTRL+Right                { move-column-to-monitor-right; }
+    Mod+Shift+CTRL+UP                   { move-column-to-monitor-up; }
+    Mod+Shift+CTRL+Down                 { move-column-to-monitor-down; }
+
+    // ─── Workspace Switching ───
+    Mod+WheelScrollDown                 cooldown-ms=10 { focus-workspace-down; }
+    Mod+WheelScrollUp                   cooldown-ms=10 { focus-workspace-up; }
+    Mod+CTRL+WheelScrollDown            cooldown-ms=10 { move-column-to-workspace-down; }
+    Mod+CTRL+WheelScrollUp              cooldown-ms=10 { move-column-to-workspace-up; }
+
+    Mod+WheelScrollRight                { focus-column-right; }
+    Mod+WheelScrollLeft                 { focus-column-left; }
+    Mod+CTRL+WheelScrollRight           { move-column-right; }
+    Mod+CTRL+WheelScrollLeft            { move-column-left; }
+
+    Mod+Shift+WheelScrollDown           { focus-column-right; }
+    Mod+Shift+WheelScrollUp             { focus-column-left; }
+    Mod+CTRL+Shift+WheelScrollDown      { move-column-right; }
+    Mod+CTRL+Shift+WheelScrollUp        { move-column-left; }
+
+    Mod+1                               { focus-workspace 1; }
+    Mod+2                               { focus-workspace 2; }
+    Mod+3                               { focus-workspace 3; }
+    Mod+4                               { focus-workspace 4; }
+    Mod+5                               { focus-workspace 5; }
+    Mod+6                               { focus-workspace 6; }
+    Mod+7                               { focus-workspace 7; }
+    Mod+8                               { focus-workspace 8; }
+    Mod+9                               { focus-workspace 9; }
+
+    Mod+Shift+1                         { move-column-to-workspace 1; }
+    Mod+Shift+2                         { move-column-to-workspace 2; }
+    Mod+Shift+3                         { move-column-to-workspace 3; }
+    Mod+Shift+4                         { move-column-to-workspace 4; }
+    Mod+Shift+5                         { move-column-to-workspace 5; }
+    Mod+Shift+6                         { move-column-to-workspace 6; }
+    Mod+Shift+7                         { move-column-to-workspace 7; }
+    Mod+Shift+8                         { move-column-to-workspace 8; }
+    Mod+Shift+9                         { move-column-to-workspace 9; }
+
+    Mod+TAB                             { focus-workspace-previous; }
+
+    // ─── Layout Controls ───
+    Mod+CTRL+F                          { expand-column-to-available-width; }
+    Mod+C                               { center-column; }
+    Mod+CTRL+C                          { center-visible-columns; }
+    Mod+Minus                           { set-column-width "-10%"; }
+    Mod+Equal                           { set-column-width "+10%"; }
+    Mod+Shift+Minus                     { set-window-height "-10%"; }
+    Mod+Shift+Equal                     { set-window-height "+10%"; }
+
+    // ─── Modes ───
+    Mod+T                               { toggle-window-floating; }
+    Mod+Shift+V                         { toggle-window-floating; }
+    Mod+F                               { maximize-column; }
+    Mod+Shift+F                         { fullscreen-window; }
+    Mod+W                               { toggle-column-tabbed-display; }
+    Mod+O                               repeat=false { toggle-overview; }
+
+    // ─── Emergency Escape Key ───
+    // Use this when a fullscreen app blocks your keybinds.
+    // It disables any active keyboard shortcut inhibitor, restoring control.
+    Mod+ESCAPE                          allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+    // ─── Exit / Power ───
+    CTRL+ALT+Delete                     { quit; } // Also quits Niri
+    Mod+Shift+P                         { power-off-monitors; } // Turn off screens (useful for OLED or privacy)
+}

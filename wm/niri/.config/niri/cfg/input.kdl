@@ -1,0 +1,29 @@
+// ────────────── Input Configuration ──────────────
+// https://github.com/YaLTeR/niri/wiki/Configuration:-Input
+
+input {
+    keyboard {
+        xkb {
+            layout "us,ru"
+            options "grp:alt_shift_toggle"
+            variant ","
+        }
+        numlock // Enable numlock on startup
+    }
+
+    touchpad {
+        tap // Enable tap-to-click
+        natural-scroll // Enable natural (macOS-style) scrolling
+        accel-speed 0.0
+        scroll-factor 1
+        accel-profile "adaptive"
+    }
+
+    mouse {
+        accel-profile "flat"
+        accel-speed 0.6
+        scroll-factor 1
+    }
+
+    workspace-auto-back-and-forth // Enable workspace back & forth switching
+}

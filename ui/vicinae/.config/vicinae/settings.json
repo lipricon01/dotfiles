@@ -1,0 +1,196 @@
+// This configuration is merged with the default vicinae configuration file, which you can obtain by running the `vicinae config default` command.
+// Every item defined in this file takes precedence over the values defined in the default config or any other imported file.
+//
+// You can make manual edits to this file, however you should keep in mind that this file may be written to by vicinae when a configuration change is made through the GUI.
+// When that happens, any custom comments or formatting will be lost.
+//
+// If you want to maintain a configuration file with your own comments and formatting, you should create a separate file and add it to the 'imports' array.
+//
+// Learn more about configuration at https://docs.vicinae.com/config
+
+{
+   "$schema": "https://vicinae.com/schemas/config.json",
+   "close_on_focus_loss": true,
+   "pop_to_root_on_close": true,
+   "escape_key_behavior": "close_window",
+   "global_shortcuts": {
+      "toggle": "super+SPACE"
+   },
+   "theme": {
+      "dark": {
+         "name": "pond-wisteria",
+         "icon_theme": "Breeze Dark"
+      }
+   },
+   "launcher_window": {
+      "opacity": 0.5,
+      "compact_mode": {
+         "enabled": true
+      },
+      "material": "auto"
+   },
+   "providers": {
+      "@sovereign/store.vicinae.awww-switcher": {
+         "preferences": {
+            "wallpaperPath": "/home/con/Pictures"
+         }
+      },
+      "ai": {
+         "preferences": {
+            "providers": {
+               "antigravity": {
+                  "type": "antigravity",
+                  "fields": {}
+               }
+            },
+            "defaultModel": "antigravity:gemini-4-hydrogen",
+            "instructions": "",
+            "enableTools": true
+         }
+      },
+      "applications": {
+         "entrypoints": {
+            "Cyberpunk 2077": {
+               "enabled": false
+            },
+            "Deadlock": {
+               "enabled": false
+            },
+            "Dota 2": {
+               "enabled": false
+            },
+            "Factorio": {
+               "enabled": false
+            },
+            "Neon White": {
+               "enabled": false
+            },
+            "Portal": {
+               "enabled": false
+            },
+            "Portal 2": {
+               "enabled": false
+            },
+            "btop": {
+               "enabled": false
+            },
+            "uuctl": {
+               "enabled": false
+            },
+            "wl-kbptr": {
+               "enabled": false
+            },
+            "xgps": {
+               "enabled": true
+            }
+         }
+      },
+      "files": {
+         "entrypoints": {
+            "search": {
+               "alias": "z"
+            }
+         }
+      },
+      "media": {
+         "entrypoints": {
+            "next-track": {
+               "enabled": false
+            },
+            "now-playing": {
+               "enabled": false
+            },
+            "play-pause": {
+               "enabled": false
+            },
+            "previous-track": {
+               "enabled": false
+            },
+            "toggle-mute": {
+               "enabled": false
+            },
+            "volume-0": {
+               "enabled": false
+            },
+            "volume-100": {
+               "enabled": false
+            },
+            "volume-25": {
+               "enabled": false
+            },
+            "volume-50": {
+               "enabled": false
+            },
+            "volume-75": {
+               "enabled": false
+            },
+            "volume-down": {
+               "enabled": false
+            },
+            "volume-up": {
+               "enabled": false
+            }
+         }
+      },
+      "power": {
+         "entrypoints": {
+            "hibernate": {
+               "enabled": true
+            },
+            "lock": {
+               "enabled": true
+            },
+            "logout": {
+               "enabled": true
+            },
+            "power-off": {
+               "enabled": true
+            },
+            "reboot": {
+               "enabled": true
+            },
+            "sleep": {
+               "enabled": true
+            },
+            "soft-reboot": {
+               "enabled": true
+            },
+            "suspend": {
+               "enabled": true
+            }
+         }
+      },
+      "snippets": {
+         "preferences": {
+            "enabled": true,
+            "undo": true,
+            "layout": "",
+            "prePasteDelay": "0",
+            "keyDelay": "2"
+         }
+      },
+      "system": {
+         "entrypoints": {
+            "run": {
+               "alias": "t"
+            }
+         }
+      },
+      "wm": {
+         "entrypoints": {
+            "switch-windows": {
+               "enabled": false
+            },
+            "switch-workspaces": {
+               "enabled": false
+            },
+            "toggle-floating": {
+               "enabled": false
+            },
+            "toggle-fullscreen": {
+               "enabled": false
+            }
+         }
+      }
+   }
+}

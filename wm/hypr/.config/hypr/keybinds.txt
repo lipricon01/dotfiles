@@ -1,0 +1,53 @@
+Hyprland Keybinds (SUPER = $mainMod)
+─────────────────────────────────────
+SUPER + Enter           Terminal (ghostty)
+SUPER + SHIFT + Enter   Floating terminal (ghostty)
+SUPER + E               File manager (nautilus)
+SUPER + Space           Launcher / Command palette (vicinae)
+SUPER + R               Browse apps only (vicinae)
+SUPER + W               Switch windows across all workspaces (vicinae)
+SUPER + B               Browser (helium)
+SUPER + V               Clipboard history (vicinae)
+SUPER + ;               Keyboard mouse smart detect (wl-kbptr)
+SUPER + SHIFT + ;       Keyboard mouse grid (wl-kbptr)
+SUPER + Q               Close window
+SUPER + L               Lock screen (hyprlock)
+CTRL + ALT + Delete     Logout menu (wlogout)
+SUPER + P               Pseudo-tile / floating
+SUPER + T               Toggle split (side-by-side <-> top/bottom)
+SUPER + SHIFT + T       Swap split sides (left <-> right / top <-> bottom)
+SUPER + SHIFT + V       Toggle float (squash 55%x82% centered, 75%x90% for Helium/Unity)
+SUPER + F               Maximize (keep bar)
+SUPER + SHIFT + F       True fullscreen
+
+SUPER + Print           Screenshot (full)
+SHIFT + Print           Screenshot (region, flameshot)
+SUPER + CTRL + SHIFT + [  Toggle screen record (region, no audio)
+SUPER + CTRL + SHIFT + ]  Toggle screen record (region, with desktop audio)
+SUPER + CTRL + SHIFT + ;  Save last 3m replay (desktop audio)
+SUPER + CTRL + SHIFT + '  Save last 3m replay (desktop audio + mic)
+
+SUPER + Arrows          Move focus
+ALT + Tab / Shift+Tab   Cycle windows in current workspace
+SUPER + 1-9             Switch workspace
+SUPER + Tab / Shift+Tab Cycle active workspaces
+SUPER + SHIFT + 1-9     Move window to workspace
+SUPER + S               Special workspace 1 (minimized)
+SUPER + SHIFT + S       Move window to special 1 (minimize)
+SUPER + A               Special workspace 2 (minimized)
+SUPER + SHIFT + A       Move window to special 2 (minimize)
+
+SUPER + mouse LMB drag  Move window
+SUPER + mouse RMB drag  Resize window
+
+Media Keys (locked)
+─────────────────────────────────────
+XF86AudioRaiseVolume    Volume up
+XF86AudioLowerVolume    Volume down
+XF86AudioMute           Toggle mute
+XF86AudioMicMute        Toggle mic mute
+XF86MonBrightnessUp/Dn  Brightness up/down
+XF86AudioPlay/Pause     Play / pause
+XF86AudioNext/Prev      Next / previous track
+
+SUPER + /               This cheatsheet
