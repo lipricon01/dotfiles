@@ -14,7 +14,7 @@ import Pond.System
 
 ShellRoot {
   id: root
-  property bool expanded: true
+  property bool expanded: false
 
   Shortcuts {}
 
