@@ -1,0 +1,23 @@
+[mode_floating]
+label_color=#ffd60aff
+label_select_color=#00ff88ff
+selectable_bg_color=#00000018
+selectable_border_color=#38b868aa
+unselectable_bg_color=#00000028
+label_font_size=14 65% 17
+
+[mode_tile]
+label_color=#fffe
+label_select_color=#fd0f
+selectable_bg_color=#131b
+selectable_border_color=#357c
+unselectable_bg_color=#111b
+label_font_size=12 55% 85
+
+[mode_bisect]
+label_color=#fffe
+unselectable_bg_color=#111b
+even_area_bg_color=#0308
+even_area_border_color=#262b
+odd_area_bg_color=#0038
+odd_area_border_color=#226b

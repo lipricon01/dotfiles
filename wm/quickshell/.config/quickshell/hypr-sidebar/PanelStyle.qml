@@ -1,0 +1,1 @@
+../pond-shell/PanelStyle.qml

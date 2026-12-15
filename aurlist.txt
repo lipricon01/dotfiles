@@ -1,0 +1,10 @@
+antigravity
+helium-browser-bin
+opencode-desktop-bin
+sddm-silent-theme
+ttf-advent-pro
+ttf-onest
+vicinae-bin
+visual-studio-code-bin
+wl-kbptr
+yay-bin

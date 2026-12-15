@@ -1,0 +1,52 @@
+{
+  "name": "not-monokai-pro",
+  "displayName": "NOTMonokaiPro",
+  "description": "Custom local dark color themes (Default, Octagon, Machine, Ristretto, Spectrum, Classic)",
+  "version": "1.0.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "NOTMonokaiPro (Default)",
+        "uiTheme": "vs-dark",
+        "path": "./themes/not-monokai-pro-default.json"
+      },
+      {
+        "label": "NOTMonokaiPro (Octagon)",
+        "uiTheme": "vs-dark",
+        "path": "./themes/not-monokai-pro-octagon.json"
+      },
+      {
+        "label": "NOTMonokaiPro (Machine)",
+        "uiTheme": "vs-dark",
+        "path": "./themes/not-monokai-pro-machine.json"
+      },
+      {
+        "label": "NOTMonokaiPro (Ristretto)",
+        "uiTheme": "vs-dark",
+        "path": "./themes/not-monokai-pro-ristretto.json"
+      },
+      {
+        "label": "NOTMonokaiPro (Spectrum)",
+        "uiTheme": "vs-dark",
+        "path": "./themes/not-monokai-pro-spectrum.json"
+      },
+      {
+        "label": "NOTMonokaiPro (Classic)",
+        "uiTheme": "vs-dark",
+        "path": "./themes/not-monokai-pro-classic.json"
+      },
+      {
+        "label": "NOTMonokaiPro (Sun)",
+        "uiTheme": "vs",
+        "path": "./themes/not-monokai-pro-sun.json"
+      }
+    ]
+  }
+}

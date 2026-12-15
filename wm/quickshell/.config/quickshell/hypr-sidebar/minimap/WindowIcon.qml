@@ -1,0 +1,1 @@
+../../pond-shell/minimap/WindowIcon.qml

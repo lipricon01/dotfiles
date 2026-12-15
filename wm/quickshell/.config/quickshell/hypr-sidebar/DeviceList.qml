@@ -1,0 +1,1 @@
+../pond-shell/DeviceList.qml

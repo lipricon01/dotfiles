@@ -1,0 +1,1 @@
+../../../pond-shell/settings/display/Monitor.qml

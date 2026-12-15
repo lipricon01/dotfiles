@@ -1,0 +1,56 @@
+/* Translucent Pond-inspired styling for gsimplecal */
+#gsimplecal,
+#gsimplecal * {
+  background-color: transparent;
+  color: #e6e1f2;
+  font-family: "Onest", "JetBrains Mono Nerd Font", sans-serif;
+  font-size: 13px;
+}
+
+#gsimplecal {
+  background-color: rgba(18, 18, 24, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+#gsimplecal calendar {
+  background-color: transparent;
+  border: none;
+  padding: 4px;
+}
+
+#gsimplecal calendar.header {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #cbb6f8;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 6px 8px;
+}
+
+#gsimplecal calendar.button {
+  color: #cbb6f8;
+  background-color: transparent;
+  border-radius: 6px;
+}
+
+#gsimplecal calendar.button:hover {
+  background-color: rgba(203, 182, 248, 0.16);
+  color: #ffffff;
+}
+
+#gsimplecal calendar:selected {
+  background-color: #cbb6f8;
+  color: #14141c;
+  font-weight: bold;
+  border-radius: 6px;
+}
+
+#gsimplecal calendar:indeterminate {
+  color: rgba(230, 225, 242, 0.35);
+}
+
+#gsimplecal calendar.highlight {
+  color: rgba(203, 182, 248, 0.8);
+  font-weight: 600;
+}

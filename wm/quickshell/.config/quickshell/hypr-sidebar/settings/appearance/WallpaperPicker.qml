@@ -1,0 +1,1 @@
+../../../pond-shell/settings/appearance/WallpaperPicker.qml
