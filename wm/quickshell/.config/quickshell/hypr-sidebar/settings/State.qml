@@ -14,6 +14,7 @@ Singleton {
   property string barMode: "horizontal"
   property string topBarPosition: "top"
   property string sidebarPosition: "left"
+  property bool scrollOverviewEnabled: true
   readonly property bool sidebarVisible: barMode === "vertical"
   readonly property bool topBarVisible: barMode === "horizontal"
   readonly property bool waybarEnabled: topBarVisible && topBarPosition === "top"
@@ -43,12 +44,26 @@ Singleton {
           root.barMode = (d.sidebar && !d.waybar) ? "vertical" : "horizontal";
         if (d.topPos === "top" || d.topPos === "bottom") root.topBarPosition = d.topPos;
         if (d.sidePos === "left" || d.sidePos === "right") root.sidebarPosition = d.sidePos;
+        if (typeof d.scrollOverview === "boolean") root.scrollOverviewEnabled = d.scrollOverview;
       } catch (e) {}
     }
   }
 
   function saveBars() {
-    barsFile.setText(JSON.stringify({ mode: barMode, topPos: topBarPosition, sidePos: sidebarPosition }, null, 2) + "\n");
+    barsFile.setText(JSON.stringify({
+      mode: barMode, topPos: topBarPosition, sidePos: sidebarPosition, scrollOverview: scrollOverviewEnabled
+    }, null, 2) + "\n");
+  }
+
+  function setScrollOverviewEnabled(v) {
+    scrollOverviewEnabled = !!v;
+    saveBars();
+    const so = Quickshell.env("HOME") + "/.local/lib/hyprland/plugins/scrolloverview.so";
+    if (scrollOverviewEnabled) {
+      Quickshell.execDetached(["sh", "-c", "[ -f \"$1\" ] && hyprctl plugin load \"$1\" && hyprctl reload", "sh", so]);
+    } else {
+      Quickshell.execDetached(["hyprctl", "plugin", "unload", so]);
+    }
   }
 
   function setBarMode(m) {

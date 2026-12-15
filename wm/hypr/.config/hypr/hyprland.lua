@@ -331,6 +331,11 @@ hl.bind(mainMod .. " + T", hl.dsp.layout("togglesplit"))    -- toggle side-by-si
 hl.bind(mainMod .. " + SHIFT + T", hl.dsp.layout("swapsplit")) -- swap windows across the active split (left <-> right / top <-> bottom)
 hl.bind(mainMod .. " + SLASH", hl.dsp.exec_cmd("qs -c hypr-sidebar ipc call settings open keybinds"))
 hl.bind(mainMod .. " + comma", hl.dsp.exec_cmd("qs -c hypr-sidebar ipc call sidebar toggle"))
+hl.bind(mainMod .. " + G", function()
+    if hl.plugin and hl.plugin.scrolloverview and hl.plugin.scrolloverview.overview then
+        hl.plugin.scrolloverview.overview("toggle all")
+    end
+end)
 
 -- Lock screen & system/power menu
 hl.bind(mainMod .. " + CTRL + L", hl.dsp.exec_cmd("hyprlock"))
@@ -721,6 +726,57 @@ hl.on("window.close", function(w)
 end)
 end
 
+
+-----------------------------------
+---- SCROLL OVERVIEW PLUGIN    ----
+-----------------------------------
+local function scrollOverviewWanted()
+    local statePath = (os.getenv("XDG_STATE_HOME") or (homeDir .. "/.local/state")) .. "/hypr-sidebar/bars.json"
+    local f = io.open(statePath, "r")
+    if not f then return true end
+    local txt = f:read("*a") or ""
+    f:close()
+    local val = txt:match('"scrollOverview"%s*:%s*(%a+)')
+    if val == "false" then return false end
+    return true
+end
+
+local function isScrollOverviewLoaded()
+    local ok, plugins = pcall(hl.get_loaded_plugins)
+    if not ok or type(plugins) ~= "table" then return false end
+    for _, p in ipairs(plugins) do
+        if p.name == "scrolloverview" then return true end
+    end
+    return false
+end
+
+local scrollSo = homeDir .. "/.local/lib/hyprland/plugins/scrolloverview.so"
+local soFile = io.open(scrollSo, "r")
+if soFile then
+    soFile:close()
+    if scrollOverviewWanted() then
+        if not isScrollOverviewLoaded() then
+            pcall(hl.plugin.load, scrollSo)
+        end
+        hl.config({
+            plugin = {
+                scrolloverview = {
+                    gesture_distance = 300,
+                    scale            = 0.5,
+                    workspace_gap    = 100,
+                    layout           = "auto",
+                    wallpaper        = 2,
+                    wallpaper_layer  = "auto",
+                    blur             = true,
+                    shadow = {
+                        enabled = true,
+                        range   = 50,
+                    },
+                },
+            },
+        })
+    end
+end
 
 -----------------------------------
 ---- HOST-SPECIFIC HARDWARE    ----
