@@ -205,6 +205,49 @@ Settings.Modal {
       color: Shell.PanelStyle.controlFill
       Text {
         x: 20; anchors.verticalCenter: parent.verticalCenter
+        text: "Layout"; font.family: Shell.Theme.fontFamily; font.pixelSize: 15
+        color: Shell.Theme.colors.text
+      }
+      Row {
+        anchors { right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
+        spacing: 6
+        Repeater {
+          model: [
+            { key: "dwindle", label: "Dwindle" },
+            { key: "scrolling", label: "Scrolling" }
+          ]
+          delegate: Rectangle {
+            id: layBtn
+            required property var modelData
+            readonly property bool active: Settings.State.windowLayout === modelData.key
+            width: 82; height: 32; radius: 8
+            color: active ? Shell.PanelStyle.selectFill : (layHover.containsMouse ? Shell.PanelStyle.controlHover : "transparent")
+            border.width: active ? 1 : 0
+            border.color: Shell.PanelStyle.outline
+            Text {
+              anchors.centerIn: parent
+              text: layBtn.modelData.label
+              font.family: Shell.Theme.fontFamily; font.pixelSize: 13
+              font.weight: layBtn.active ? Font.Medium : Font.Normal
+              color: Shell.Theme.colors.text
+              opacity: layBtn.active ? 1 : 0.72
+            }
+            MouseArea {
+              id: layHover
+              anchors.fill: parent
+              hoverEnabled: true
+              cursorShape: Qt.PointingHandCursor
+              onClicked: Settings.State.setWindowLayout(layBtn.modelData.key)
+            }
+          }
+        }
+      }
+    }
+    Rectangle {
+      width: parent.width; height: 55; radius: 10
+      color: Shell.PanelStyle.controlFill
+      Text {
+        x: 20; anchors.verticalCenter: parent.verticalCenter
         text: "Scroll overview (SUPER + G)"; font.family: Shell.Theme.fontFamily; font.pixelSize: 15
         color: Shell.Theme.colors.text
       }

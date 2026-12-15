@@ -83,6 +83,20 @@ hl.env("XDG_CURRENT_DESKTOP", "Hyprland")
 hl.env("XDG_SESSION_TYPE", "wayland")
 
 local homeDir = os.getenv("HOME") or "/home/con"
+local function readBarState(key, default)
+    local statePath = (os.getenv("XDG_STATE_HOME") or (homeDir .. "/.local/state")) .. "/hypr-sidebar/bars.json"
+    local f = io.open(statePath, "r")
+    if not f then return default end
+    local txt = f:read("*a") or ""
+    f:close()
+    local strVal = txt:match('"' .. key .. '"%s*:%s*"([^"]+)"')
+    if strVal ~= nil then return strVal end
+    local rawVal = txt:match('"' .. key .. '"%s*:%s*(%a+)')
+    if rawVal == "true" then return true end
+    if rawVal == "false" then return false end
+    return default
+end
+local activeLayout = readBarState("layout", "dwindle") == "scrolling" and "scrolling" or "dwindle"
 local dotnetRoot = homeDir .. "/.local/share/dotnetup/dotnet"
 local dotnetBin = io.open(dotnetRoot .. "/dotnet", "r")
 if dotnetBin then
@@ -137,7 +151,16 @@ hl.config({
         -- Please see https://wiki.hypr.land/Configuring/Advanced-and-Cool/Tearing/ before you turn this on
         allow_tearing = false,
 
-        layout = "dwindle",
+        layout = activeLayout,
+    },
+
+    scrolling = {
+        column_width             = 0.5,
+        direction                = "right",
+        explicit_column_widths   = "0.333, 0.5, 0.667, 1.0",
+        focus_fit_method         = 1,
+        follow_focus             = true,
+        fullscreen_on_one_column = false,
     },
 
     decoration = {
@@ -336,6 +359,8 @@ hl.bind(mainMod .. " + G", function()
         hl.plugin.scrolloverview.overview("toggle all")
     end
 end)
+hl.bind(mainMod .. " + equal", hl.dsp.layout("colresize +conf"))
+hl.bind(mainMod .. " + minus", hl.dsp.layout("colresize -conf"))
 
 -- Lock screen & system/power menu
 hl.bind(mainMod .. " + CTRL + L", hl.dsp.exec_cmd("hyprlock"))
@@ -666,7 +691,7 @@ local function syncAllNormalWorkspaces(movedWin, closingAddr)
     end
 end
 
-if hostname == "archbtw" then
+if hostname == "archbtw" and activeLayout == "dwindle" then
 hl.on("window.open", function(w)
     local ok, err = pcall(function()
         if not w or not w.workspace then return end
@@ -730,17 +755,6 @@ end
 -----------------------------------
 ---- SCROLL OVERVIEW PLUGIN    ----
 -----------------------------------
-local function scrollOverviewWanted()
-    local statePath = (os.getenv("XDG_STATE_HOME") or (homeDir .. "/.local/state")) .. "/hypr-sidebar/bars.json"
-    local f = io.open(statePath, "r")
-    if not f then return true end
-    local txt = f:read("*a") or ""
-    f:close()
-    local val = txt:match('"scrollOverview"%s*:%s*(%a+)')
-    if val == "false" then return false end
-    return true
-end
-
 local function isScrollOverviewLoaded()
     local ok, plugins = pcall(hl.get_loaded_plugins)
     if not ok or type(plugins) ~= "table" then return false end
@@ -754,7 +768,7 @@ local scrollSo = homeDir .. "/.local/lib/hyprland/plugins/scrolloverview.so"
 local soFile = io.open(scrollSo, "r")
 if soFile then
     soFile:close()
-    if scrollOverviewWanted() then
+    if readBarState("scrollOverview", true) then
         if not isScrollOverviewLoaded() then
             pcall(hl.plugin.load, scrollSo)
         end

@@ -15,6 +15,7 @@ Singleton {
   property string topBarPosition: "top"
   property string sidebarPosition: "left"
   property bool scrollOverviewEnabled: true
+  property string windowLayout: "dwindle"
   readonly property bool sidebarVisible: barMode === "vertical"
   readonly property bool topBarVisible: barMode === "horizontal"
   readonly property bool waybarEnabled: topBarVisible && topBarPosition === "top"
@@ -45,14 +46,22 @@ Singleton {
         if (d.topPos === "top" || d.topPos === "bottom") root.topBarPosition = d.topPos;
         if (d.sidePos === "left" || d.sidePos === "right") root.sidebarPosition = d.sidePos;
         if (typeof d.scrollOverview === "boolean") root.scrollOverviewEnabled = d.scrollOverview;
+        if (d.layout === "dwindle" || d.layout === "scrolling") root.windowLayout = d.layout;
       } catch (e) {}
     }
   }
 
   function saveBars() {
     barsFile.setText(JSON.stringify({
-      mode: barMode, topPos: topBarPosition, sidePos: sidebarPosition, scrollOverview: scrollOverviewEnabled
+      mode: barMode, topPos: topBarPosition, sidePos: sidebarPosition,
+      scrollOverview: scrollOverviewEnabled, layout: windowLayout
     }, null, 2) + "\n");
+  }
+
+  function setWindowLayout(l) {
+    windowLayout = l === "scrolling" ? "scrolling" : "dwindle";
+    saveBars();
+    Quickshell.execDetached(["hyprctl", "reload"]);
   }
 
   function setScrollOverviewEnabled(v) {
