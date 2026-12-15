@@ -27,7 +27,7 @@ export PATH="$HOME/.kilo/bin:$PATH"
 alias s='sudo'
 alias pinstall='s pacman -Syu'
 alias premove='s pacman -Rns'
-alias pupgrade='yay -Syu'
+alias pupgrade='s pacman -Syu'
 
 alias ki='kilo'
 alias lg='lazygit'
