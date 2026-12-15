@@ -14,7 +14,7 @@ SUPER + Q               Close window
 SUPER + L               Lock screen (hyprlock)
 CTRL + ALT + Delete     System / Power menu (hypr-sidebar)
 SUPER + ,               Expand/collapse vertical sidebar (when active)
-SUPER + G               Toggle ScrollOverview (if enabled in Settings)
+SUPER + G               Toggle ScrollOverview
 SUPER + = / -           Cycle column width (Scrolling layout)
 SUPER + P               Pseudo-tile / floating
 SUPER + T               Toggle split (side-by-side <-> top/bottom)

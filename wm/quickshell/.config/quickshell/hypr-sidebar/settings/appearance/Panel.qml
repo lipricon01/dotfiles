@@ -243,21 +243,6 @@ Settings.Modal {
         }
       }
     }
-    Rectangle {
-      width: parent.width; height: 55; radius: 10
-      color: Shell.PanelStyle.controlFill
-      Text {
-        x: 20; anchors.verticalCenter: parent.verticalCenter
-        text: "Scroll overview (SUPER + G)"; font.family: Shell.Theme.fontFamily; font.pixelSize: 15
-        color: Shell.Theme.colors.text
-      }
-      Shell.Toggle {
-        anchors.right: parent.right; anchors.rightMargin: 16
-        anchors.verticalCenter: parent.verticalCenter
-        checked: Settings.State.scrollOverviewEnabled
-        onToggled: next => Settings.State.setScrollOverviewEnabled(next)
-      }
-    }
     Text {
       width: parent.width
       visible: Appearance.State.error !== ""

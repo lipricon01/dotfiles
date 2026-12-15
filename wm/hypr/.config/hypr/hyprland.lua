@@ -768,28 +768,26 @@ local scrollSo = homeDir .. "/.local/lib/hyprland/plugins/scrolloverview.so"
 local soFile = io.open(scrollSo, "r")
 if soFile then
     soFile:close()
-    if readBarState("scrollOverview", true) then
-        if not isScrollOverviewLoaded() then
-            pcall(hl.plugin.load, scrollSo)
-        end
-        hl.config({
-            plugin = {
-                scrolloverview = {
-                    gesture_distance = 300,
-                    scale            = 0.5,
-                    workspace_gap    = 100,
-                    layout           = "auto",
-                    wallpaper        = 2,
-                    wallpaper_layer  = "auto",
-                    blur             = true,
-                    shadow = {
-                        enabled = true,
-                        range   = 50,
-                    },
+    if not isScrollOverviewLoaded() then
+        pcall(hl.plugin.load, scrollSo)
+    end
+    hl.config({
+        plugin = {
+            scrolloverview = {
+                gesture_distance = 300,
+                scale            = 0.5,
+                workspace_gap    = 100,
+                layout           = "auto",
+                wallpaper        = 2,
+                wallpaper_layer  = "auto",
+                blur             = true,
+                shadow = {
+                    enabled = true,
+                    range   = 50,
                 },
             },
-        })
-    end
+        },
+    })
 end
 
 -----------------------------------

@@ -14,7 +14,6 @@ Singleton {
   property string barMode: "horizontal"
   property string topBarPosition: "top"
   property string sidebarPosition: "left"
-  property bool scrollOverviewEnabled: true
   property string windowLayout: "dwindle"
   readonly property bool sidebarVisible: barMode === "vertical"
   readonly property bool topBarVisible: barMode === "horizontal"
@@ -45,7 +44,6 @@ Singleton {
           root.barMode = (d.sidebar && !d.waybar) ? "vertical" : "horizontal";
         if (d.topPos === "top" || d.topPos === "bottom") root.topBarPosition = d.topPos;
         if (d.sidePos === "left" || d.sidePos === "right") root.sidebarPosition = d.sidePos;
-        if (typeof d.scrollOverview === "boolean") root.scrollOverviewEnabled = d.scrollOverview;
         if (d.layout === "dwindle" || d.layout === "scrolling") root.windowLayout = d.layout;
       } catch (e) {}
     }
@@ -54,25 +52,21 @@ Singleton {
   function saveBars() {
     barsFile.setText(JSON.stringify({
       mode: barMode, topPos: topBarPosition, sidePos: sidebarPosition,
-      scrollOverview: scrollOverviewEnabled, layout: windowLayout
+      layout: windowLayout
     }, null, 2) + "\n");
+  }
+
+  Timer {
+    id: layoutReloadDelay
+    interval: 80
+    onTriggered: Quickshell.execDetached(["hyprctl", "reload"])
   }
 
   function setWindowLayout(l) {
     windowLayout = l === "scrolling" ? "scrolling" : "dwindle";
     saveBars();
-    Quickshell.execDetached(["hyprctl", "reload"]);
-  }
-
-  function setScrollOverviewEnabled(v) {
-    scrollOverviewEnabled = !!v;
-    saveBars();
-    const so = Quickshell.env("HOME") + "/.local/lib/hyprland/plugins/scrolloverview.so";
-    if (scrollOverviewEnabled) {
-      Quickshell.execDetached(["sh", "-c", "[ -f \"$1\" ] && hyprctl plugin load \"$1\" && hyprctl reload", "sh", so]);
-    } else {
-      Quickshell.execDetached(["hyprctl", "plugin", "unload", so]);
-    }
+    Quickshell.execDetached(["hyprctl", "keyword", "general:layout", windowLayout]);
+    layoutReloadDelay.restart();
   }
 
   function setBarMode(m) {
