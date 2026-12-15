@@ -20,7 +20,7 @@ PanelWindow {
   screen: bar.screen
   visible: Settings.State.topBarVisible
   color: "transparent"
-  implicitHeight: 34
+  implicitHeight: 24
   anchors {
     left: true
     right: true
@@ -28,17 +28,17 @@ PanelWindow {
     bottom: Settings.State.topBarPosition === "bottom"
   }
   margins {
-    top: Settings.State.topBarPosition === "top" ? 4 : 0
-    bottom: Settings.State.topBarPosition === "bottom" ? 4 : 0
+    top: Settings.State.topBarPosition === "top" ? 2 : 0
+    bottom: Settings.State.topBarPosition === "bottom" ? 2 : 0
     left: 10
     right: 10
   }
-  exclusiveZone: visible ? 38 : 0
+  exclusiveZone: visible ? 24 : 0
   WlrLayershell.layer: WlrLayer.Top
   WlrLayershell.namespace: "pond-topbar-" + (screen ? screen.name : "unknown")
   WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
 
-  property bool darkText: false
+  property bool darkText: true
   readonly property color fg: darkText ? "#161821" : "#f2effa"
   readonly property color dimFg: Qt.alpha(fg, 0.55)
   readonly property string monoFont: "JetBrains Mono"
@@ -137,7 +137,7 @@ PanelWindow {
 
   // Left modules
   Row {
-    anchors { left: parent.left; leftMargin: 6; verticalCenter: parent.verticalCenter }
+    anchors { left: parent.left; leftMargin: 0; verticalCenter: parent.verticalCenter }
     spacing: 10
 
     Row {
@@ -394,7 +394,7 @@ PanelWindow {
 
   // Right modules
   Row {
-    anchors { right: parent.right; rightMargin: 6; verticalCenter: parent.verticalCenter }
+    anchors { right: parent.right; rightMargin: 0; verticalCenter: parent.verticalCenter }
     spacing: 12
 
     Item {

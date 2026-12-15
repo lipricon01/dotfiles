@@ -55,7 +55,7 @@ PanelWindow {
         ? Math.round(Shell.Theme.sidebarOuterMargin + bar.cardWidth + Notifications.Style.desktopMargin)
           - root.shadowPadding
         : 0
-    top: Settings.State.topBarVisible && Settings.State.topBarPosition === "top" ? 42 : 0
+    top: Settings.State.topBarVisible && Settings.State.topBarPosition === "top" ? 28 : 0
   }
 
   WlrLayershell.layer: WlrLayer.Overlay

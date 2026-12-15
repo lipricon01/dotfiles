@@ -755,22 +755,12 @@ end
 -----------------------------------
 ---- SCROLL OVERVIEW PLUGIN    ----
 -----------------------------------
-local function isScrollOverviewLoaded()
-    local ok, plugins = pcall(hl.get_loaded_plugins)
-    if not ok or type(plugins) ~= "table" then return false end
-    for _, p in ipairs(plugins) do
-        if p.name == "scrolloverview" then return true end
-    end
-    return false
-end
-
 local scrollSo = homeDir .. "/.local/lib/hyprland/plugins/scrolloverview.so"
 local soFile = io.open(scrollSo, "r")
 if soFile then
     soFile:close()
-    if not isScrollOverviewLoaded() then
-        pcall(hl.plugin.load, scrollSo)
-    end
+    -- Must register unconditionally; skipping when already loaded makes updateConfigPlugins unload/reload in a loop
+    pcall(hl.plugin.load, scrollSo)
     hl.config({
         plugin = {
             scrolloverview = {

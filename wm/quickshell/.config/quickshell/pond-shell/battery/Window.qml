@@ -47,7 +47,7 @@ PanelWindow {
             ? Shell.Theme.sidebarOuterMargin + root.bar.cardWidth + 10
             : Math.max(10, root.width - Shell.Theme.sidebarOuterMargin - root.bar.cardWidth - 10 - card.width))
     y: Settings.State.topBarVisible
-        ? (Settings.State.topBarPosition === "top" ? 44 : Math.max(10, root.height - card.height - 44))
+        ? (Settings.State.topBarPosition === "top" ? 30 : Math.max(10, root.height - card.height - 30))
         : Shell.Theme.sidebarOuterMargin
     Keys.onEscapePressed: root.bar.popup = ""
   }

@@ -99,7 +99,7 @@ PanelWindow {
 
   function panelYFor(panel, extraBottomOffset) {
     if (Settings.State.topBarVisible)
-      return Settings.State.topBarPosition === "top" ? 44 : Math.max(10, root.height - panel.height - 44);
+      return Settings.State.topBarPosition === "top" ? 30 : Math.max(10, root.height - panel.height - 30);
     return Math.max(10, root.height - panel.height - Theme.sidebarOuterMargin - (extraBottomOffset || 0));
   }
 

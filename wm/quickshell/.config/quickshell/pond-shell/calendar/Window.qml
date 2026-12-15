@@ -15,7 +15,7 @@ PanelWindow {
           ? Shell.Theme.sidebarOuterMargin + bar.cardWidth + 10
           : Math.max(10, root.width - Shell.Theme.sidebarOuterMargin - bar.cardWidth - 10 - calendar.width))
   readonly property real panelTop: Settings.State.topBarVisible
-      ? (Settings.State.topBarPosition === "top" ? 44 : Math.max(10, root.height - calendar.height - 44))
+      ? (Settings.State.topBarPosition === "top" ? 30 : Math.max(10, root.height - calendar.height - 30))
       : Shell.Theme.sidebarOuterMargin
 
   screen: bar.screen

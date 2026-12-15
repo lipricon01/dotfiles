@@ -37,7 +37,7 @@ PanelWindow {
           ? Shell.Theme.sidebarOuterMargin + bar.cardWidth + Notifications.Style.desktopMargin
           : Math.max(10, width - Shell.Theme.sidebarOuterMargin - bar.cardWidth - Notifications.Style.desktopMargin - Notifications.Style.panelWidth))
   readonly property real panelTop: Notifications.State.panelFromTop || Settings.State.topBarVisible
-      ? (Settings.State.topBarPosition === "bottom" ? Math.max(10, height - panelHeight - 44) : 44)
+      ? (Settings.State.topBarPosition === "bottom" ? Math.max(10, height - panelHeight - 30) : 30)
       : (panelHeight >= Notifications.Style.panelMaxHeight
           ? Notifications.Style.desktopMargin
           : Math.max(Notifications.Style.desktopMargin,
