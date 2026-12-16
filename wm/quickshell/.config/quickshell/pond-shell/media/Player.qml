@@ -52,6 +52,7 @@ Shell.Card {
     anchors.fill: parent
     acceptedButtons: Qt.LeftButton
     cursorShape: Qt.PointingHandCursor
+    onClicked: Media.State.focusPlayer()
   }
 
   ClippingRectangle {

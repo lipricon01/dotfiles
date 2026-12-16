@@ -142,9 +142,9 @@ def human_label(rhs: str):
         ("osd.sh bri-up", ("Media & Keys", "Brightness up")),
         ("osd.sh bri-down", ("Media & Keys", "Brightness down")),
         ("osd.sh caps-lock", ("Media & Keys", "Caps Lock OSD")),
-        ("playerctl next", ("Media & Keys", "Next track")),
-        ("playerctl previous", ("Media & Keys", "Previous track")),
-        ("playerctl play-pause", ("Media & Keys", "Play / Pause")),
+        ("ipc call media next", ("Media & Keys", "Next track")),
+        ("ipc call media previous", ("Media & Keys", "Previous track")),
+        ("ipc call media playPause", ("Media & Keys", "Play / Pause")),
     ]
     for needle, res in rules:
         if needle in rhs:

@@ -6,6 +6,7 @@ import Quickshell.Io
 import "battery" as Battery
 import "bluetooth" as Bluetooth
 import "calendar" as Calendar
+import "media" as Media
 import "notifications" as Notifications
 import "settings" as Settings
 
@@ -59,6 +60,13 @@ ShellRoot {
     target: "bluetooth"
     function toggle() { Bluetooth.State.panelCommand("toggle", NiriMsg.focusedOutputName); }
     function close() { Bluetooth.State.panelCommand("close", NiriMsg.focusedOutputName); }
+  }
+
+  IpcHandler {
+    target: "media"
+    function playPause() { Media.State.shortcut("playPause"); }
+    function next() { Media.State.shortcut("next"); }
+    function previous() { Media.State.shortcut("previous"); }
   }
 
   Variants {

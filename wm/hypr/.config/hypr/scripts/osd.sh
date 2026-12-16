@@ -76,8 +76,4 @@ if [[ "${1:-}" == vol-* ]]; then
   else
     emit_json "{\"kind\":\"dots\",\"icon\":\"󰕾\",\"value\":$vol,\"accent\":false,\"ts\":$(ts)}"
   fi
-  if [[ "${1:-}" == vol-up || "${1:-}" == vol-down ]]; then
-    pkill -f "[p]w-play.*button-pressed" 2>/dev/null || true
-    pw-play --volume 0.35 /usr/share/sounds/ocean/stereo/button-pressed.oga >/dev/null 2>&1 &
-  fi
 fi

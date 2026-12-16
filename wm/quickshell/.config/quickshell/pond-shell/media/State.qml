@@ -2,6 +2,7 @@ pragma Singleton
 import QtQuick
 import Quickshell
 import Quickshell.Services.Mpris
+import ".." as Shell
 
 Singleton {
   id: root
@@ -60,6 +61,17 @@ Singleton {
 
   function previous() {
     if (canPrevious) currentPlayer.previous();
+  }
+
+  function focusPlayer() {
+    const p = currentPlayer;
+    if (!p) return false;
+    const id = clean(p.identity);
+    const entry = clean(p.desktopEntry);
+    if (Shell.NiriMsg.focusApp(id, entry)) return true;
+    if (entry && id && Shell.NiriMsg.focusApp(id, "")) return true;
+    if (p.canRaise) { p.raise(); return true; }
+    return false;
   }
 
   function shortcut(action) {

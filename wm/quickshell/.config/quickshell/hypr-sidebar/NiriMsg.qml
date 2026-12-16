@@ -59,7 +59,10 @@ Singleton {
   function focusWindow(id) {
     const addr = _addrById[id];
     if (!addr) return;
-    Quickshell.execDetached(["hyprctl", "dispatch", 'hl.dsp.focus({ window = "address:' + addr + '" })']);
+    Quickshell.execDetached([
+      "hyprctl", "--batch",
+      'dispatch hl.dsp.focus({ window = "address:' + addr + '" }) ; dispatch hl.dsp.window.alter_zorder({ mode = "top", window = "address:' + addr + '" })'
+    ]);
     refreshDebounce.restart();
   }
 
