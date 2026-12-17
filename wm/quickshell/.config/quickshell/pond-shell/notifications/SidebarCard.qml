@@ -58,10 +58,11 @@ Item {
           width: root.empty ? implicitWidth : Math.max(14, implicitWidth)
           height: Notifications.Style.summaryIconSize
           text: Notifications.State.dnd
-              ? (root.empty ? "Muted" : "DND · " + Notifications.State.notificationCount)
+              ? (root.empty ? "Muted"
+                 : (root.collapseProgress < 0.31 ? "DND · " : "") + Notifications.State.notificationCount)
               : (root.empty ? "Notifications" : String(Notifications.State.notificationCount))
           visible: !root.empty || root.collapseProgress < 0.31
-          opacity: root.empty && !Shell.Theme.translucent ? 0.6 : 1
+          opacity: Notifications.State.dnd ? 0.45 : (root.empty && !Shell.Theme.translucent ? 0.6 : 1)
           color: root.empty ? Notifications.Style.foreground : "#B7B7B7"
           font.family: Shell.Theme.fontFamily
           font.weight: Font.Medium
