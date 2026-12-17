@@ -1,5 +1,6 @@
 antigravity
 helium-browser-bin
+informant
 opencode-desktop-bin
 sddm-silent-theme
 ttf-advent-pro
